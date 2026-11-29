@@ -18,3 +18,4 @@ My slides: https://speakerdeck.com/jhashimoto
 
 | 日付 | イベント |
 | --- | --- |
+| 2026-12-12 | [JAWS-UG 栃木 オフライン # 11 -年末特別版-](https://jawsug-tochigi.connpass.com/event/414405/) |
