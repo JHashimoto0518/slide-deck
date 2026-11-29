@@ -7,5 +7,5 @@
     "source=claude-code-config-${devcontainerId},target=/home/vscode/.claude,type=volume"
   ],
   "postCreateCommand": "sudo mkdir -p ~/.claude && sudo chown -R vscode:vscode ~/.claude",
-  "postStartCommand": "curl -fsSL https://claude.ai/install.sh | bash"
+  "postStartCommand": "bash .devcontainer/post-start.sh"
 }
