@@ -4,6 +4,11 @@ title: [title]
 theme: default
 header: [event]
 paginate: true
+style: |
+  /* 総ページ数を出す */
+  section::after {
+    content: attr(data-marpit-pagination) " / " attr(data-marpit-pagination-total);
+  }
 ---
 
 # [title]
