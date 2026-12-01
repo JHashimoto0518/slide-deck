@@ -8,7 +8,7 @@
 set -euo pipefail
 [[ $# -gt 0 ]] || { echo "使い方: find-icon.sh <キーワード>..." >&2; exit 1; }
 
-dir="$("$(dirname "$0")/fetch-icons.sh")"
+dir="$(bash "$(dirname "$0")/fetch-icons.sh")"
 
 list="$(find "$dir" -name '*.svg' \( -path '*/Architecture-Service-Icons_*/*/48/*' -o -path '*/Architecture-Group-Icons_*/*' -o -name 'Res_*_48.svg' -o -name 'Res_*_48_Light.svg' \) -printf '%f\n' | sed 's/\.svg$//' | sort -u)"
 for kw in "$@"; do

@@ -12,7 +12,7 @@
 set -euo pipefail
 
 file="${1:?構成図の SVG ファイルを指定してください}"
-dir="$("$(dirname "$0")/fetch-icons.sh")"
+dir="$(bash "$(dirname "$0")/fetch-icons.sh")"
 
 attr() { # attr <要素の文字列> <属性名>
   printf '%s' "$1" | grep -oE "[[:space:]]$2=\"[^\"]*\"" | head -1 | sed -E 's/^[[:space:]][^=]+="(.*)"$/\1/'
