@@ -1,6 +1,6 @@
 ---
 marp: true
-title: MarpとClaude Codeでスライド作成を自動化してみた
+title: MarpとClaude CodeでAWS構成図入りのスライド作成を自動化してみた
 theme: default
 header: JAWS-UG 栃木 オフライン # 11 -年末特別版-
 paginate: true
@@ -11,7 +11,7 @@ style: |
   }
 ---
 
-# MarpとClaude Codeでスライド作成を自動化してみた
+# MarpとClaude CodeでAWS構成図入りのスライド作成を自動化してみた
 
 JAWS-UG 栃木 オフライン # 11 -年末特別版- 10分発表
 
@@ -146,8 +146,8 @@ claude plugin install skill-creator@claude-plugins-official --scope project
 - 毎回同じ結果がほしい部分は、AI に任せない
 
 ```bash
-scaffold.sh 20261212-jawsug-tochigi marp-claude-code \
-  'MarpとClaude Codeでスライド作成を自動化してみた' ...
+scaffold.sh 20261212-jawsug-tochigi marp-claude-code-aws-diagram \
+  'MarpとClaude CodeでAWS構成図入りのスライド作成を自動化してみた' ...
 ```
 
 ---
