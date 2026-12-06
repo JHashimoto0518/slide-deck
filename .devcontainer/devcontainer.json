@@ -6,6 +6,6 @@
     "source=/etc/localtime,target=/etc/localtime,type=bind,readonly",
     "source=claude-code-config-${devcontainerId},target=/home/vscode/.claude,type=volume"
   ],
-  "postCreateCommand": "sudo mkdir -p ~/.claude && sudo chown -R vscode:vscode ~/.claude",
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
   "postStartCommand": "bash .devcontainer/post-start.sh"
 }
