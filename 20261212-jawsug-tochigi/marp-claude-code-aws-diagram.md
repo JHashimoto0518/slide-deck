@@ -11,7 +11,7 @@ style: |
   }
 ---
 
-# MarpとClaude CodeでAWS構成図入りのスライド作成を自動化してみた
+# MarpとClaude Codeで<br>AWS構成図入りのスライド作成を自動化してみた
 
 JAWS-UG 栃木 オフライン # 11 -年末特別版- 10分発表
 
@@ -21,7 +21,6 @@ JAWS-UG 栃木 オフライン # 11 -年末特別版- 10分発表
 
 - 橋本淳一
 - フリーランスのクラウドエンジニア
-- 最近都内から栃木に引っ越しました
 - 現在の仕事はECサイトのインフラ運用
 - ポートフォリオ: https://lapras.com/public/jhashimoto
 
@@ -83,7 +82,7 @@ pre { font-size: 0.6em; }
 </style>
 
 - リポジトリをクローンしてコンテナを起動するだけ
-- 起動のたびに Claude Code 本体とプラグインを入れる（何度実行しても結果は同じ）
+- コンテナ起動時に Claude Code 本体とプラグインを入れる
 
 ```bash
 # .devcontainer/post-start.sh（抜粋）
@@ -152,13 +151,7 @@ scaffold.sh 20261212-jawsug-tochigi marp-claude-code-aws-diagram \
 
 ---
 
-
-# aws-diagram スキル: CDK から構成図を作る (1/2)
-
-<style scoped>
-/* コードブロックのはみ出しを防ぐ */
-pre { font-size: 0.6em; }
-</style>
+# aws-diagram スキル: CDK から構成図を作る (1/3)
 
 - これも skill-creator に作らせた
 - AWS 公式アイコンの構成図を SVG で出力
@@ -167,6 +160,12 @@ pre { font-size: 0.6em; }
   - 会話での説明（「ALB の後ろに EC2 が 2 台」など）
   - スライド内のテキスト図（コードブロックの矢印図）
 - アイコンは図に埋め込むので、SVG 1 つでどこでも表示できる
+
+---
+
+# aws-diagram スキル: CDK から構成図を作る (2/3)
+
+- VPC とサブネットの定義から、AZ とサブネットの枠を描く
 
 ```ts
 // 20260623-jawsug-tokyo/iac/cdk-ec2/lib/cdk-ec2-stack.ts（抜粋）
@@ -182,7 +181,7 @@ const vpc = new ec2.Vpc(this, 'Vpc', {
 
 ---
 
-# aws-diagram スキル: CDK から構成図を作る (2/2)
+# aws-diagram スキル: CDK から構成図を作る (3/3)
 
 ![w:1000](./images/cdk-ec2.svg)
 
@@ -205,6 +204,19 @@ const vpc = new ec2.Vpc(this, 'Vpc', {
 - 手作業の手順はスキルにできる
 - スキルはリポジトリに置けば、クローンした人全員が使える
 - 開発コンテナで、プラグインまで含めて環境を再現できる
+
+---
+
+# 参考
+
+- slide-deck（このスライドとスキルのリポジトリ）
+  https://github.com/JHashimoto0518/slide-deck
+- Marp
+  https://marp.app/
+- Claude Code: スキル
+  https://code.claude.com/docs/ja/skills
+- skill-creator（公式プラグイン）
+  https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator
 
 ---
 
