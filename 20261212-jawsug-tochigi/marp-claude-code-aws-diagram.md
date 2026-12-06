@@ -183,7 +183,7 @@ const vpc = new ec2.Vpc(this, 'Vpc', {
 
 # aws-diagram スキル: CDK から構成図を作る (3/3)
 
-![w:1000](./images/cdk-ec2.svg)
+![w:900](./images/cdk-ec2.svg)
 
 ---
 
