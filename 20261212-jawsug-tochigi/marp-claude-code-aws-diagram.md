@@ -26,20 +26,19 @@ JAWS-UG 栃木 オフライン # 11 -年末特別版- 10分発表
 
 ---
 
-# 前提: スライドは Markdown で書いて Git で管理している
+# 前提: スライドは Markdown と Git で管理
 
 - Marp: Markdown からスライドを作るツール
 - 登壇ごとにディレクトリを作り、GitHub で管理
+  ```plain
+  slide-deck/
+  ├── README.md                  # 登壇実績・登壇予定の一覧
+  ├── 20260619-jawsug-gunma/
+  │   ├── alb-target-test.md     # スライド本体
+  │   └── images/
+  └── 20260623-jawsug-tokyo/
+  ```
 - 発表後は Speaker Deck に公開
-
-```plain
-slide-deck/
-├── README.md                  # 登壇実績・登壇予定の一覧
-├── 20260619-jawsug-gunma/
-│   ├── alb-target-test.md     # スライド本体
-│   └── images/
-└── 20260623-jawsug-tokyo/
-```
 
 ---
 
@@ -83,15 +82,13 @@ pre { font-size: 0.6em; }
 
 - リポジトリをクローンしてコンテナを起動するだけ
 - コンテナ起動時に Claude Code 本体とプラグインを入れる
+  ```bash
+  # .devcontainer/post-start.sh（抜粋）
+  curl -fsSL https://claude.ai/install.sh | bash
 
-```bash
-# .devcontainer/post-start.sh（抜粋）
-curl -fsSL https://claude.ai/install.sh | bash
-
-claude plugin marketplace add anthropics/claude-plugins-official
-claude plugin install skill-creator@claude-plugins-official --scope project
-```
-
+  claude plugin marketplace add anthropics/claude-plugins-official
+  claude plugin install skill-creator@claude-plugins-official --scope project
+  ```
 - 自作のスキルは `.claude/skills/` に置くだけで、クローンした人も使える
 
 ---
@@ -117,15 +114,14 @@ claude plugin install skill-creator@claude-plugins-official --scope project
 - connpass の URL から、README 追記・ひな型作成まで
 - 「ひな型まで / 構成案まで / 本文ドラフトまで」を毎回選べる
 - 作業ブランチを切る
-
-```plain
-.claude/skills/new-slide/
-├── SKILL.md              # 手順書
-├── assets/slide.md       # テンプレート
-└── scripts/
-    ├── connpass-info.sh  # イベント名と開催日を取得
-    └── scaffold.sh       # コピー・置換・README 追記
-```
+  ```plain
+  .claude/skills/new-slide/
+  ├── SKILL.md              # 手順書
+  ├── assets/slide.md       # テンプレート
+  └── scripts/
+      ├── connpass-info.sh  # イベント名と開催日を取得
+      └── scaffold.sh       # コピー・置換・README 追記
+  ```
 
 ---
 
@@ -143,11 +139,10 @@ claude plugin install skill-creator@claude-plugins-official --scope project
 - コピー・置換・README 追記はシェルスクリプト
 - 構成や文章は Claude が考える
 - 毎回同じ結果がほしい部分は、AI に任せない
-
-```bash
-scaffold.sh 20261212-jawsug-tochigi marp-claude-code-aws-diagram \
-  'MarpとClaude CodeでAWS構成図入りのスライド作成を自動化してみた' ...
-```
+  ```bash
+  scaffold.sh 20261212-jawsug-tochigi marp-claude-code-aws-diagram \
+    'MarpとClaude CodeでAWS構成図入りのスライド作成を自動化してみた' ...
+  ```
 
 ---
 
@@ -166,18 +161,17 @@ scaffold.sh 20261212-jawsug-tochigi marp-claude-code-aws-diagram \
 # aws-diagram スキル: CDK から構成図を作る (2/3)
 
 - VPC とサブネットの定義から、AZ とサブネットの枠を描く
-
-```ts
-// 20260623-jawsug-tokyo/iac/cdk-ec2/lib/cdk-ec2-stack.ts（抜粋）
-const vpc = new ec2.Vpc(this, 'Vpc', {
-  ipAddresses: ec2.IpAddresses.cidr('172.16.0.0/16'),
-  maxAzs: 2,
-  subnetConfiguration: [
-    { cidrMask: 24, name: 'Public', subnetType: ec2.SubnetType.PUBLIC },
-    { cidrMask: 24, name: 'Private', subnetType: ec2.SubnetType.PRIVATE_ISOLATED },
-  ],
-});
-```
+  ```ts
+  // 20260623-jawsug-tokyo/iac/cdk-ec2/lib/cdk-ec2-stack.ts（抜粋）
+  const vpc = new ec2.Vpc(this, 'Vpc', {
+    ipAddresses: ec2.IpAddresses.cidr('172.16.0.0/16'),
+    maxAzs: 2,
+    subnetConfiguration: [
+      { cidrMask: 24, name: 'Public', subnetType: ec2.SubnetType.PUBLIC },
+      { cidrMask: 24, name: 'Private', subnetType: ec2.SubnetType.PRIVATE_ISOLATED },
+    ],
+  });
+  ```
 
 ---
 
