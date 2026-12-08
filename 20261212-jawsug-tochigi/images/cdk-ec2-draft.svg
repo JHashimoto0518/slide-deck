@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#545B64"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <text x="40" y="30" font-size="14" fill="#545B64">下書き</text>
+
+  <!-- 枠（グループアイコンは使わず、ラベルだけ） -->
+  <rect x="40" y="150" width="1200" height="530" fill="none" stroke="#242F3E" stroke-width="2"/>
+  <text x="52" y="172" font-size="16" font-weight="bold" fill="#242F3E">AWS Cloud</text>
+  <rect x="60" y="190" width="1160" height="475" fill="none" stroke="#00A4A6" stroke-width="2" stroke-dasharray="8 4"/>
+  <text x="72" y="212" font-size="16" font-weight="bold" fill="#00A4A6">Asia Pacific (Tokyo) ap-northeast-1</text>
+  <rect x="80" y="240" width="1120" height="410" fill="none" stroke="#8C4FFF" stroke-width="2"/>
+  <text x="92" y="262" font-size="16" font-weight="bold" fill="#8C4FFF">VPC 172.16.0.0/16</text>
+  <rect x="100" y="300" width="530" height="330" fill="none" stroke="#00A4A6" stroke-width="2" stroke-dasharray="8 4"/>
+  <text x="112" y="324" font-size="16" font-weight="bold" fill="#00A4A6">ap-northeast-1a</text>
+  <rect x="650" y="300" width="530" height="330" fill="none" stroke="#00A4A6" stroke-width="2" stroke-dasharray="8 4"/>
+  <text x="662" y="324" font-size="16" font-weight="bold" fill="#00A4A6">ap-northeast-1c</text>
+  <rect x="116" y="340" width="498" height="130" fill="#F2F6E8"/>
+  <text x="128" y="362" font-size="16" font-weight="bold" fill="#7AA116">Public subnet 172.16.0.0/24</text>
+  <rect x="116" y="484" width="498" height="130" fill="#E6F6F7"/>
+  <text x="128" y="506" font-size="16" font-weight="bold" fill="#00A4A6">Private subnet 172.16.2.0/24</text>
+  <rect x="666" y="340" width="498" height="130" fill="#F2F6E8"/>
+  <text x="678" y="362" font-size="16" font-weight="bold" fill="#7AA116">Public subnet 172.16.1.0/24</text>
+  <rect x="666" y="484" width="498" height="130" fill="#E6F6F7"/>
+  <text x="678" y="506" font-size="16" font-weight="bold" fill="#00A4A6">Private subnet 172.16.3.0/24</text>
+
+  <!-- ノード（白い箱 120x56） -->
+  <g fill="#FFFFFF" stroke="#545B64" stroke-width="1">
+    <rect x="180" y="36" width="120" height="56"/>
+    <rect x="620" y="36" width="120" height="56"/>
+    <rect x="400" y="212" width="120" height="56"/>
+    <rect x="300" y="376" width="120" height="56"/>
+    <rect x="490" y="520" width="120" height="56"/>
+  </g>
+  <g font-size="14" text-anchor="middle" fill="#232F3E">
+    <text x="240" y="61">管理者</text>
+    <text x="680" y="61">利用者</text>
+    <text x="460" y="237">IGW</text>
+    <text x="360" y="401">ec2-bastion</text>
+    <text x="550" y="545">ec2-web</text>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#545B64">
+    <text x="240" y="79">203.0.113.0/24</text>
+    <text x="680" y="79">0.0.0.0/0</text>
+    <text x="460" y="255">Internet Gateway</text>
+    <text x="360" y="419">EC2 t2.micro</text>
+    <text x="550" y="563">EC2 t2.micro</text>
+  </g>
+
+  <!-- 矢印 -->
+  <g fill="none" stroke="#545B64" stroke-width="2">
+    <path d="M300,64 H448 V212" marker-end="url(#arrow)"/>
+    <path d="M620,64 H472 V212" marker-end="url(#arrow)"/>
+    <path d="M448,268 V404 H420" marker-end="url(#arrow)"/>
+    <path d="M472,268 V548 H490" marker-end="url(#arrow)"/>
+  </g>
+  <rect x="340" y="56" width="56" height="16" fill="#FFFFFF"/>
+  <rect x="484" y="56" width="124" height="16" fill="#FFFFFF"/>
+  <g font-size="12" text-anchor="middle" fill="#232F3E">
+    <text x="368" y="68">SSH 22</text>
+    <text x="546" y="68">HTTP 80 / HTTPS 443</text>
+  </g>
+</svg>

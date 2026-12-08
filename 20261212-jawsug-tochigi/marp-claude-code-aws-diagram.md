@@ -70,6 +70,7 @@ JAWS-UG 栃木 オフライン # 11 -年末特別版- 10分発表
 - skill-creator（公式プラグイン）にスキルを作らせる
   - new-slide: スライドのひな型〜本文まで
   - aws-diagram: AWS 構成図
+- 使って見つけた直す点を、スキルに戻す
 
 ---
 
@@ -89,6 +90,7 @@ pre { font-size: 0.6em; }
   claude plugin marketplace add anthropics/claude-plugins-official
   claude plugin install skill-creator@claude-plugins-official --scope project
   ```
+- Marp CLI・Chrome・Marp for VS Code も入れる（書き出しとプレビュー）
 - 自作のスキルは `.claude/skills/` に置くだけで、クローンした人も使える
 
 ---
@@ -146,7 +148,7 @@ pre { font-size: 0.6em; }
 
 ---
 
-# aws-diagram スキル: CDK から構成図を作る (1/3)
+# aws-diagram スキル: CDK から構成図を作る (1/5)
 
 - これも skill-creator に作らせた
 - AWS 公式アイコンの構成図を SVG で出力
@@ -158,7 +160,16 @@ pre { font-size: 0.6em; }
 
 ---
 
-# aws-diagram スキル: CDK から構成図を作る (2/3)
+# aws-diagram スキル: 質問と下書き (2/5)
+
+- 入力にないことは推測せず、選択肢で聞く（リージョン・AZ、比率、経路）
+- アイコンなしの下書きで配置を決めてから清書する
+
+![h:380](./images/cdk-ec2-draft.svg)
+
+---
+
+# aws-diagram スキル: CDK から構成図を作る (3/5)
 
 - VPC とサブネットの定義から、AZ とサブネットの枠を描く
   ```ts
@@ -175,21 +186,40 @@ pre { font-size: 0.6em; }
 
 ---
 
-# aws-diagram スキル: CDK から構成図を作る (3/3)
+# aws-diagram スキル: CDK から構成図を作る (4/5)
 
 ![w:900](./images/cdk-ec2.svg)
 
 ---
 
-# このスライドもスキルで作った
+# aws-diagram スキル: claude.ai で使って直す (5/5)
+
+- claude.ai にスキルの zip をアップロードして使う
+- 使って気づいたことを、Markdown にまとめて持ち帰る
+- Claude Code で SKILL.md を直し、版を上げる（1.0.0 → 1.2.0）
+- 前のページの構成図も、claude.ai で 1.2.0 を使って作った
+
+---
+
+# このスライドもスキルで作った (1/2)
 
 - new-slide でひな型から本文ドラフトまで
 - 構成図も aws-diagram で作成
 - 人が手を入れたところ
   - タイトルと、話す内容の取捨選択
-  - 見出しの付け方の指摘（「トピック: 小見出し (n/m)」）→ スキルにも反映
   - 構成図の見た目の確認
   - 質問画面のスクリーンショットの撮影
+
+---
+
+# このスライドもスキルで作った: 指摘を戻す (2/2)
+
+- Claude が全ページを PNG に書き出して、見た目を確かめる
+- 指摘を直したら、ほかのスライドでも使えるものを SKILL.md に足す
+  - 見出し → 「トピック: 小見出し (n/m)」にそろえる
+  - はみ出し → ページを分ける
+  - タイトルの折り返し → 意味の切れ目で改行する
+  - コードブロック → 箇条書きの項目の下にインデントする
 
 ---
 
@@ -198,6 +228,7 @@ pre { font-size: 0.6em; }
 - 手作業の手順はスキルにできる
 - スキルはリポジトリに置けば、クローンした人全員が使える
 - 開発コンテナで、プラグインまで含めて環境を再現できる
+- 使って直す往復で、スキルが育つ
 
 ---
 
