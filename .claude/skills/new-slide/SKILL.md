@@ -122,8 +122,10 @@ git switch main && git switch -c draft/<ディレクトリ名>
 Marp CLI があれば（`command -v marp`）、ページごとの画像に書き出して、全ページを見る。
 
 ```bash
-marp --allow-local-files <dir>/<slug>.md --images png -o <作業用ディレクトリ>/slide.png
+timeout 120 marp --allow-local-files <dir>/<slug>.md --images png -o <作業用ディレクトリ>/slide.png
 ```
+
+Marp CLI は、まれに画像を 1 枚も書き出さないまま止まることがある。`timeout` で打ち切り、画像がなければもう一度実行する。
 
 - 下の余白がない、コードや箇条書きが切れているページは、内容を削るか、トピックの区切りでページを分ける（`(n/m)` も付け直す）。文字を小さくするのは最後の手段にする。理由: Marp ははみ出した部分を黙って切り捨てるので、書き出すまで気づけない
 - 扉のタイトルの折り返し位置も確かめる
