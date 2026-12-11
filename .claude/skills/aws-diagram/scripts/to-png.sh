@@ -3,7 +3,7 @@
 # アイコンを埋め込んだ構成図 SVG を PNG に変換する。PNG は SVG と同じ場所に、拡張子だけ変えて書き出す。
 #
 # 使い方:
-#   to-png.sh <構成図.svg> [倍率]     倍率は省略すると 2（1280x720 の図なら 2560x1440 になる）
+#   to-png.sh <構成図.svg> [倍率]     倍率は省略すると 1（SVG と同じ大きさ。1280x720 の図なら 1280x720）
 #
 # 変換には、使えるものを次の順で使う。
 #   1. rsvg-convert  2. Python の cairosvg  3. Chrome / Chromium（ヘッドレス）
@@ -13,7 +13,7 @@ set -euo pipefail
 
 [[ $# -ge 1 && -f "$1" ]] || { echo "使い方: $0 <構成図.svg> [倍率]" >&2; exit 1; }
 svg="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
-scale="${2:-2}"
+scale="${2:-1}"
 png="${svg%.svg}.png"
 
 if grep -q '<aws-icon' "$svg"; then
