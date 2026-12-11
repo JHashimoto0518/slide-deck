@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 Junichi Hashimoto. MIT License（スキルのフォルダの LICENSE を参照）
 # 構成図 SVG の中の <aws-icon .../> を、公式アイコンの SVG そのものに置き換える（上書き）。
 # 置き換え後の SVG は外部ファイルを参照しないので、どの環境でもそのまま表示できる。
 #

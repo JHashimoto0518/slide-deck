@@ -1,8 +1,10 @@
 ---
 name: aws-diagram
 description: AWS 公式アイコンを使った AWS 構成図を SVG で作る。CDK / CloudFormation のコード、会話での説明、Markdown などに書かれたテキストの図（矢印の図など）から構成図を作り、アイコンを埋め込んで単体で表示できる SVG にする。資料、ブログ、スライドなどに貼る図に使える。「構成図を作って」「この CDK を図にして」「アーキテクチャ図」「このテキストの図を画像にして」「スライドに AWS の図を入れたい」など、AWS の構成を図にしたい依頼では必ずこのスキルを使う。AWS 以外の図（フローチャート、シーケンス図など）には使わない。
+license: MIT（同じフォルダの LICENSE を参照）
 metadata:
-  version: 1.2.0
+  author: Junichi Hashimoto
+  version: 1.2.1
 ---
 
 # AWS 構成図を作る

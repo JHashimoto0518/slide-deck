@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 Junichi Hashimoto. MIT License（スキルのフォルダの LICENSE を参照）
 # AWS Architecture Icons（公式）をキャッシュに展開し、展開先のパスを出力する。
 # アイコンは再配布せず、利用者の環境で公式の配布物から取り出して使う。
 #

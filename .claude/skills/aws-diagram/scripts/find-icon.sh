@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 Junichi Hashimoto. MIT License（スキルのフォルダの LICENSE を参照）
 # アイコン名を検索する。キーワードはすべて含むもの（大文字小文字は区別しない）を出力する。
 # 使い方: find-icon.sh <キーワード>... 例: find-icon.sh ec2 / find-icon.sh load balancer
 # 出力: アイコン名（埋め込み時の name 属性に使う）と種類
