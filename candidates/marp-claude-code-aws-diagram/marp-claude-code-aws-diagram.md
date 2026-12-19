@@ -2,7 +2,7 @@
 marp: true
 title: MarpとClaude CodeでAWS構成図入りのスライド作成を自動化してみた
 theme: default
-header: JAWS-UG 栃木 オフライン # 11 -年末特別版-
+header: [event]
 paginate: true
 style: |
   /* 総ページ数を出す */
@@ -13,7 +13,7 @@ style: |
 
 # MarpとClaude Codeで<br>AWS構成図入りのスライド作成を自動化してみた
 
-JAWS-UG 栃木 オフライン # 11 -年末特別版- 10分発表
+[event]
 
 ---
 
