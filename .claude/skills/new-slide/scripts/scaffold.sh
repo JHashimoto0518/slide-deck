@@ -17,42 +17,28 @@ set -euo pipefail
 dir="$1" slug="$2" title="$3" event="$4" url="$5" page_title="$6" date="$7" slot="${8:-}"
 
 template="$(cd "$(dirname "$0")/.." && pwd)/assets/slide.md"
+source "$(dirname "$0")/lib.sh"
 [[ -f README.md && -f "$template" ]] || { echo "error: README.md またはテンプレートが見つかりません（リポジトリのルートで実行してください）" >&2; exit 1; }
 [[ ! -e "$dir" ]] || { echo "error: $dir は既に存在します" >&2; exit 1; }
 
 mkdir -p "$dir/images"
 touch "$dir/images/.gitkeep"
 
-# [title] / [event] を置換する。扉ページ（単独行の最初の [event]）だけ発表枠を付ける。
-# 値は awk -v ではなく環境変数で渡す（-v だとバックスラッシュがエスケープとして解釈されるため）。
-subtitle="$event${slot:+ $slot}"
-T_TITLE="$title" T_EVENT="$event" T_SUBTITLE="$subtitle" awk '
-  BEGIN { title = ENVIRON["T_TITLE"]; event = ENVIRON["T_EVENT"]; subtitle = ENVIRON["T_SUBTITLE"] }
+# [title] を置換し、[event] をイベント名にする（扉ページだけ発表枠を付ける）
+T_TITLE="$title" awk '
+  BEGIN { title = ENVIRON["T_TITLE"] }
   function rep(s, from, to,   i, out) {
     out = ""
     while ((i = index(s, from)) > 0) { out = out substr(s, 1, i - 1) to; s = substr(s, i + length(from)) }
     return out s
   }
-  /^\[event\]$/ && !done { print subtitle; done = 1; next }
-  { line = rep($0, "[title]", title); print rep(line, "[event]", event) }
+  { print rep($0, "[title]", title) }
 ' "$template" > "$dir/$slug.md"
+fill_event "$dir/$slug.md" "$event" "$event${slot:+ $slot}"
 
 printf '# README\n\n[%s](%s)\n' "$page_title" "$url" > "$dir/README.md"
 
 # README の登壇予定に追記（同じURLが既にあれば何もしない）
-if grep -qF "($url)" README.md; then
-  echo "README.md: 既に記載済みのため追記しません"
-else
-  row="| $date | [$event]($url) |"
-  T_ROW="$row" awk '
-    BEGIN { row = ENVIRON["T_ROW"] }
-    /^## 登壇予定/ { insec = 1 }
-    insec && /^\|/ { intable = 1 }
-    insec && intable && !/^\|/ { print row; added = 1; insec = 0 }
-    { print }
-    END { if (!added) print row }
-  ' README.md > README.md.tmp && mv README.md.tmp README.md
-  echo "README.md: 登壇予定に追記しました"
-fi
+add_schedule "$date" "$event" "$url"
 
 echo "created: $dir/$slug.md"
