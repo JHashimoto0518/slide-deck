@@ -1,14 +1,12 @@
 # slide-deck
 
+日本語 | [English](README.en.md)
+
 登壇スライドを管理するリポジトリです。[Marp](https://marp.app/) を使って Markdown でスライドを作成しています。
 
-This repository is for managing presentation slides. The slides are created in Markdown using [Marp](https://marp.app/).
-
-My slides: https://speakerdeck.com/jhashimoto
+公開したスライド: https://speakerdeck.com/jhashimoto
 
 スライドの作成には [Claude Code](https://code.claude.com/docs/ja/overview) を使っています。このリポジトリの Claude Code のスキルで、スライドのひな型作成から AWS 構成図の作成までを自動化しています。
-
-The slides are created with [Claude Code](https://code.claude.com/docs/en/overview). The Claude Code skills in this repository automate everything from scaffolding a slide to drawing AWS architecture diagrams.
 
 ## 登壇実績
 
@@ -35,7 +33,7 @@ The slides are created with [Claude Code](https://code.claude.com/docs/en/overvi
 slide-deck/
 ├── README.md              # 登壇実績・登壇予定・登壇先未定の一覧
 ├── YYYYMMDD-<group>/      # 登壇ごとのディレクトリ（スライド本体と images/）
-├── candidates/<slug>/     # 登壇先未定のスライド（登壇が決まったらイベントのディレクトリに移す）
+├── candidates/<slug>/     # 登壇先未定のスライド
 ├── .claude/
 │   ├── settings.json      # 有効にするプラグイン
 │   └── skills/            # このリポジトリのスキル
@@ -44,7 +42,7 @@ slide-deck/
 
 ## Claude Code のスキル
 
-`.claude/skills/` に置いたスキルは、このリポジトリで Claude Code を起動すれば使えます。依頼に合うスキルを Claude Code が読み込みます。
+`.claude/skills/` に置いたスキルは、このリポジトリで Claude Code を起動すれば使えます。
 
 | スキル | できること | 依頼の例 |
 | --- | --- | --- |
