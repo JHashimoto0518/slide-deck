@@ -55,12 +55,15 @@
     <path d="M300,64 H448 V212" marker-end="url(#arrow)"/>
     <path d="M620,64 H472 V212" marker-end="url(#arrow)"/>
     <path d="M448,268 V404 H420" marker-end="url(#arrow)"/>
-    <path d="M472,268 V548 H490" marker-end="url(#arrow)"/>
+    <path d="M472,268 V536 H490" marker-end="url(#arrow)"/>
+    <path d="M400,432 V560 H490" marker-end="url(#arrow)"/>
   </g>
   <rect x="340" y="56" width="56" height="16" fill="#FFFFFF"/>
   <rect x="484" y="56" width="124" height="16" fill="#FFFFFF"/>
+  <rect x="372" y="469" width="56" height="16" fill="#FFFFFF"/>
   <g font-size="12" text-anchor="middle" fill="#232F3E">
     <text x="368" y="68">SSH 22</text>
     <text x="546" y="68">HTTP 80 / HTTPS 443</text>
+    <text x="400" y="481">SSH 22</text>
   </g>
 </svg>
