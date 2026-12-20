@@ -29,41 +29,54 @@
 
   <!-- ノード（白い箱 120x56） -->
   <g fill="#FFFFFF" stroke="#545B64" stroke-width="1">
-    <rect x="180" y="36" width="120" height="56"/>
-    <rect x="620" y="36" width="120" height="56"/>
-    <rect x="400" y="212" width="120" height="56"/>
+    <rect x="380" y="36" width="120" height="56"/>
+    <rect x="780" y="36" width="120" height="56"/>
+    <rect x="580" y="212" width="120" height="56"/>
     <rect x="300" y="376" width="120" height="56"/>
     <rect x="490" y="520" width="120" height="56"/>
+    <rect x="580" y="376" width="120" height="56"/>
+    <rect x="940" y="520" width="120" height="56"/>
   </g>
   <g font-size="14" text-anchor="middle" fill="#232F3E">
-    <text x="240" y="61">管理者</text>
-    <text x="680" y="61">利用者</text>
-    <text x="460" y="237">IGW</text>
+    <text x="440" y="61">管理者</text>
+    <text x="840" y="61">利用者</text>
+    <text x="640" y="237">IGW</text>
     <text x="360" y="401">ec2-bastion</text>
-    <text x="550" y="545">ec2-web</text>
+    <text x="550" y="545">ec2-web-1</text>
+    <text x="1000" y="545">ec2-web-2</text>
+    <text x="640" y="401">alb</text>
   </g>
   <g font-size="12" text-anchor="middle" fill="#545B64">
-    <text x="240" y="79">203.0.113.0/24</text>
-    <text x="680" y="79">0.0.0.0/0</text>
-    <text x="460" y="255">Internet Gateway</text>
+    <text x="440" y="79">203.0.113.0/24</text>
+    <text x="840" y="79">0.0.0.0/0</text>
+    <text x="640" y="255">Internet Gateway</text>
     <text x="360" y="419">EC2 t2.micro</text>
     <text x="550" y="563">EC2 t2.micro</text>
+    <text x="640" y="419">ALB</text>
+    <text x="1000" y="563">EC2 t2.micro</text>
   </g>
 
   <!-- 矢印 -->
   <g fill="none" stroke="#545B64" stroke-width="2">
-    <path d="M300,64 H448 V212" marker-end="url(#arrow)"/>
-    <path d="M620,64 H472 V212" marker-end="url(#arrow)"/>
-    <path d="M448,268 V404 H420" marker-end="url(#arrow)"/>
-    <path d="M472,268 V536 H490" marker-end="url(#arrow)"/>
-    <path d="M400,432 V560 H490" marker-end="url(#arrow)"/>
+    <path d="M500,64 H628 V212" marker-end="url(#arrow)"/>
+    <path d="M780,64 H652 V212" marker-end="url(#arrow)"/>
+    <path d="M628,268 V290 H448 V404 H420" marker-end="url(#arrow)"/>
+    <path d="M652,268 V376" marker-end="url(#arrow)"/>
+    <path d="M580,404 H560 V520" marker-end="url(#arrow)"/>
+    <path d="M700,404 H1000 V520" marker-end="url(#arrow)"/>
+    <path d="M400,548 V600 H1080 V548 H1060" marker-end="url(#arrow)"/>
+    <path d="M400,432 V548 H490" marker-end="url(#arrow)"/>
   </g>
-  <rect x="340" y="56" width="56" height="16" fill="#FFFFFF"/>
-  <rect x="484" y="56" width="124" height="16" fill="#FFFFFF"/>
+  <rect x="536" y="56" width="56" height="16" fill="#FFFFFF"/>
+  <rect x="682" y="56" width="68" height="16" fill="#FFFFFF"/>
+  <rect x="532" y="469" width="56" height="16" fill="#FFFFFF"/>
+  <rect x="972" y="469" width="56" height="16" fill="#FFFFFF"/>
   <rect x="372" y="469" width="56" height="16" fill="#FFFFFF"/>
   <g font-size="12" text-anchor="middle" fill="#232F3E">
-    <text x="368" y="68">SSH 22</text>
-    <text x="546" y="68">HTTP 80 / HTTPS 443</text>
+    <text x="564" y="68">SSH 22</text>
+    <text x="716" y="68">HTTPS 443</text>
+    <text x="560" y="481">HTTP 80</text>
+    <text x="1000" y="481">HTTP 80</text>
     <text x="400" y="481">SSH 22</text>
   </g>
 </svg>
